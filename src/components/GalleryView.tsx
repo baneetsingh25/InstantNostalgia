@@ -248,7 +248,7 @@ export const GalleryView: React.FC<GalleryViewProps> = ({
                   className={`absolute top-2 left-2 z-30 w-6 h-6 rounded-md flex items-center justify-center transition-all ${
                     isSelected
                       ? 'bg-[#aa3000] text-white opacity-100 shadow-sm'
-                      : 'bg-white/80 text-transparent hover:text-stone-400 opacity-0 group-hover:opacity-100 border border-stone-300'
+                      : 'bg-white/80 text-transparent hover:text-stone-400 opacity-70 sm:opacity-0 group-hover:opacity-100 border border-stone-300'
                   }`}
                   title={isSelected ? 'Deselect print' : 'Select print'}
                 >
@@ -342,41 +342,41 @@ export const GalleryView: React.FC<GalleryViewProps> = ({
         </div>
       )}
 
-      {/* Floating Bottom Batch Bar for Selected Prints */}
+      {/* Floating Bottom Batch Bar for Selected Prints (Fully responsive on mobile) */}
       {selectedIds.length > 0 && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-[#1b1918] text-white px-6 py-3.5 rounded-2xl shadow-2xl border border-stone-700 flex items-center gap-4 animate-in slide-in-from-bottom duration-200">
-          <span className="font-['JetBrains_Mono'] text-xs text-stone-300">
-            {selectedIds.length} print{selectedIds.length > 1 ? 's' : ''} selected
+        <div className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 bg-[#1b1918] text-white px-3 sm:px-6 py-2.5 sm:py-3.5 rounded-2xl shadow-2xl border border-stone-700 flex items-center justify-between gap-2 sm:gap-4 max-w-[95vw] w-max animate-in slide-in-from-bottom duration-200">
+          <span className="font-['JetBrains_Mono'] text-xs text-stone-300 whitespace-nowrap">
+            {selectedIds.length} <span className="hidden xs:inline">selected</span>
           </span>
 
-          <div className="h-4 w-px bg-stone-700" />
+          <div className="h-4 w-px bg-stone-700 shrink-0" />
 
           <button
             onClick={selectAll}
-            className="text-xs font-['JetBrains_Mono'] text-stone-400 hover:text-white uppercase transition-colors"
+            className="text-xs font-['JetBrains_Mono'] text-stone-400 hover:text-white uppercase transition-colors whitespace-nowrap"
           >
-            {selectedIds.length === filteredItems.length ? 'Deselect All' : 'Select All'}
+            {selectedIds.length === filteredItems.length ? 'None' : 'All'}
           </button>
 
           <button
             onClick={handleExportZip}
-            className="px-3 py-1.5 rounded-lg bg-[#aa3000] hover:bg-[#852400] text-white text-xs font-['JetBrains_Mono'] uppercase font-bold flex items-center gap-1 transition-colors"
+            className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#aa3000] hover:bg-[#852400] text-white text-xs font-['JetBrains_Mono'] uppercase font-bold flex items-center gap-1 transition-colors whitespace-nowrap shrink-0"
           >
             <span className="material-symbols-outlined text-[14px]">folder_zip</span>
-            Download ZIP
+            <span className="hidden sm:inline">Download</span> ZIP
           </button>
 
           <button
             onClick={handlePrintSheet}
-            className="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-white text-xs font-['JetBrains_Mono'] uppercase font-bold flex items-center gap-1 transition-colors border border-stone-600"
+            className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-white text-xs font-['JetBrains_Mono'] uppercase font-bold flex items-center gap-1 transition-colors border border-stone-600 whitespace-nowrap shrink-0"
           >
             <span className="material-symbols-outlined text-[14px]">print</span>
-            Print Sheet
+            <span className="hidden sm:inline">Print</span> Sheet
           </button>
 
           <button
             onClick={handleDeleteSelected}
-            className="p-1.5 text-stone-400 hover:text-[#ba1a1a] transition-colors"
+            className="p-1.5 text-stone-400 hover:text-[#ba1a1a] transition-colors shrink-0"
             title="Delete Selected"
           >
             <span className="material-symbols-outlined text-[18px]">delete</span>
@@ -388,11 +388,11 @@ export const GalleryView: React.FC<GalleryViewProps> = ({
       {previewItem && (
         <div
           onClick={() => setPreviewItem(null)}
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-8"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#fbf9f4] p-4 sm:p-6 pb-8 rounded-lg max-w-md w-full shadow-2xl flex flex-col items-center gap-4 animate-in fade-in zoom-in duration-200"
+            className="bg-[#fbf9f4] p-4 sm:p-6 pb-6 rounded-2xl max-w-md w-[92vw] sm:w-full max-h-[90vh] overflow-y-auto shadow-2xl flex flex-col items-center gap-4 animate-in fade-in zoom-in duration-200"
           >
             <div className="w-full flex justify-between items-center text-xs font-['JetBrains_Mono'] text-[#5c4037]">
               <span>{previewItem.filmStockName} Print</span>

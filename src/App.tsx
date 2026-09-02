@@ -431,9 +431,9 @@ export const App: React.FC = () => {
             />
 
             {/* Split Workspace: Polaroid on Left, Controls on Right */}
-            <div className="flex flex-col lg:flex-row items-center lg:items-start justify-center gap-10 lg:gap-16">
+            <div className="flex flex-col lg:flex-row items-center lg:items-start justify-center gap-8 lg:gap-16">
               {/* Left Column: Interactive Polaroid Frame */}
-              <div className="w-full lg:w-5/12 flex justify-center sticky top-24">
+              <div className="w-full lg:w-5/12 flex justify-center static lg:sticky lg:top-24">
                 <PolaroidCanvas
                   settings={settings}
                   onSettingsChange={handleSettingsChange}

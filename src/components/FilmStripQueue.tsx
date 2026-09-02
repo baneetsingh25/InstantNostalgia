@@ -23,23 +23,23 @@ export const FilmStripQueue: React.FC<FilmStripQueueProps> = ({
   if (items.length <= 1) return null
 
   return (
-    <div className="w-full bg-[#1b1918] text-[#e5e1dd] rounded-2xl p-4 shadow-md border border-[#3b3330] flex flex-col gap-3">
+    <div className="w-full bg-[#1b1918] text-[#e5e1dd] rounded-2xl p-3 sm:p-4 shadow-md border border-[#3b3330] flex flex-col gap-3">
       {/* Film Reel Header & Batch Controls */}
-      <div className="flex items-center justify-between px-1">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 sm:gap-4 px-1">
         <div className="flex items-center gap-2">
           <div className="w-2 h-2 rounded-full bg-[#aa3000] animate-pulse" />
           <span className="font-['JetBrains_Mono'] text-xs uppercase tracking-wider text-[#d48366] font-bold">
-            Film Roll ({items.length} Exposures)
+            Film Roll ({items.length} Exp)
           </span>
-          <span className="text-[11px] text-stone-400 hidden sm:inline">
-            Frame {activeIndex + 1} of {items.length} active
+          <span className="text-[11px] text-stone-400 hidden xs:inline">
+            • Frame {activeIndex + 1} of {items.length}
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
           <button
             onClick={onAddMoreClick}
-            className="px-2.5 py-1 rounded-lg bg-[#2d2724] hover:bg-[#3d3531] text-xs font-['JetBrains_Mono'] uppercase text-stone-300 hover:text-white transition-colors flex items-center gap-1 border border-stone-700"
+            className="flex-1 sm:flex-none px-3 py-1.5 rounded-lg bg-[#2d2724] hover:bg-[#3d3531] text-xs font-['JetBrains_Mono'] uppercase text-stone-300 hover:text-white transition-colors flex items-center justify-center gap-1 border border-stone-700"
             title="Add more photos to roll"
           >
             <span className="material-symbols-outlined text-[14px]">add</span>
@@ -49,7 +49,7 @@ export const FilmStripQueue: React.FC<FilmStripQueueProps> = ({
           <button
             onClick={onDevelopAllClick}
             disabled={isBatchDeveloping}
-            className="px-3 py-1 rounded-lg bg-[#aa3000] hover:bg-[#852400] text-white text-xs font-['JetBrains_Mono'] uppercase font-bold transition-all shadow-xs flex items-center gap-1.5 disabled:opacity-50"
+            className="flex-1 sm:flex-none px-3 py-1.5 rounded-lg bg-[#aa3000] hover:bg-[#852400] text-white text-xs font-['JetBrains_Mono'] uppercase font-bold transition-all shadow-xs flex items-center justify-center gap-1.5 disabled:opacity-50"
             title="Develop all photos in this roll with current presets"
           >
             <span className="material-symbols-outlined text-[14px]">
@@ -61,7 +61,7 @@ export const FilmStripQueue: React.FC<FilmStripQueueProps> = ({
       </div>
 
       {/* 35mm Analog Film Negative Strip */}
-      <div className="relative bg-[#141211] rounded-xl p-3 pt-4 pb-4 border border-[#2b2523] overflow-x-auto">
+      <div className="relative bg-[#141211] rounded-xl p-2.5 sm:p-3 pt-4 pb-4 border border-[#2b2523] overflow-x-auto touch-pan-x overscroll-x-contain">
         {/* Top Sprocket Perforations */}
         <div className="flex gap-4 mb-2 overflow-hidden select-none pointer-events-none opacity-40">
           {Array.from({ length: 40 }).map((_, i) => (

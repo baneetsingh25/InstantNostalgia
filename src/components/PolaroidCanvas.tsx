@@ -17,6 +17,7 @@ export const PolaroidCanvas: React.FC<PolaroidCanvasProps> = ({
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const containerRef = useRef<HTMLDivElement | null>(null)
+  const captionInputRef = useRef<HTMLInputElement | null>(null)
 
   const [isCaptionFocused, setIsCaptionFocused] = useState(false)
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
@@ -113,7 +114,7 @@ export const PolaroidCanvas: React.FC<PolaroidCanvasProps> = ({
             : 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)',
           transition: isHovered ? 'transform 0.08s ease-out' : 'transform 0.4s ease-out',
         }}
-        className={`relative cursor-pointer transition-shadow select-none group max-w-[340px] sm:max-w-[410px] w-full ${
+        className={`relative cursor-pointer transition-shadow select-none group max-w-[290px] xs:max-w-[330px] sm:max-w-[400px] w-full ${
           isDragging ? 'ring-4 ring-[#aa3000] ring-offset-4 ring-offset-[#fbf9f4]' : ''
         }`}
       >
@@ -133,26 +134,21 @@ export const PolaroidCanvas: React.FC<PolaroidCanvasProps> = ({
           {/* Chemical Development Flash Simulation */}
           <div
             className={`absolute inset-0 bg-white pointer-events-none transition-opacity duration-700 ease-out ${
-              isDeveloping ? 'opacity-80' : 'opacity-0'
+              isDeveloping ? 'opacity-90' : 'opacity-0'
             }`}
           />
 
-          {/* Drag Overlay */}
-          {isDragging && (
-            <div className="absolute inset-0 bg-[#aa3000]/20 backdrop-blur-sm flex flex-col items-center justify-center text-[#aa3000] font-bold font-['Manrope'] text-lg">
-              <span className="material-symbols-outlined text-5xl mb-2 animate-bounce">
-                download
-              </span>
-              Drop photo to develop
-            </div>
-          )}
-
-          {/* Interactive In-Place Caption Editor (Single-Source Rendering: Canvas when idle, Input when editing) */}
+          {/* Transparent Floating Caption Input Centered in Bottom Chin */}
           <div 
-            className="absolute bottom-[8%] sm:bottom-[10%] left-6 right-6 flex items-center justify-center group/caption"
-            onClick={(e) => e.stopPropagation()}
+            className="absolute bottom-[2%] inset-x-[6%] flex items-center justify-center cursor-text"
+            style={{ height: '14%' }}
+            onClick={(e) => {
+              e.stopPropagation()
+              captionInputRef.current?.focus()
+            }}
           >
             <input
+              ref={captionInputRef}
               type="text"
               value={isCaptionFocused ? (settings.caption || '') : ''}
               onFocus={() => {
@@ -169,9 +165,9 @@ export const PolaroidCanvas: React.FC<PolaroidCanvasProps> = ({
               }}
               onChange={(e) => {
                 const val = e.target.value
-                onSettingsChange({ 
+                onSettingsChange({
                   caption: val,
-                  showCaption: val.trim().length > 0 
+                  showCaption: val.trim().length > 0,
                 })
               }}
               onKeyDown={(e) => {
@@ -184,7 +180,7 @@ export const PolaroidCanvas: React.FC<PolaroidCanvasProps> = ({
                   ? "✍️ Click to add caption..."
                   : ""
               }
-              className={`w-full text-center bg-transparent border-b border-dashed border-transparent hover:border-[#916f65]/40 focus:border-[#aa3000] focus:outline-none font-['Caveat'] text-2xl sm:text-3xl leading-none transition-colors ${
+              className={`w-full text-center bg-transparent border-b border-dashed border-transparent hover:border-[#916f65]/40 focus:border-[#aa3000] focus:outline-none font-['Caveat'] text-xl xs:text-2xl sm:text-3xl leading-none transition-colors ${
                 isCaptionFocused
                   ? (settings.frameTone === 'noir-black' ? 'text-white' : 'text-[#1b1c19]')
                   : 'text-transparent cursor-pointer'

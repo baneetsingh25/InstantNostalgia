@@ -72,11 +72,11 @@ export const ControlsPanel: React.FC<ControlsPanelProps> = ({
         )}
       </div>
 
-      {/* Sub-Tabs Navigation */}
-      <div className="flex items-center gap-1 bg-[#f0eee9] p-1 rounded-xl border border-[#e6beb2]/40 font-['JetBrains_Mono'] text-xs uppercase tracking-wider overflow-x-auto">
+      {/* Sub-Tabs Navigation (Scrollable on mobile) */}
+      <div className="flex items-center gap-1 bg-[#f0eee9] p-1 rounded-xl border border-[#e6beb2]/40 font-['JetBrains_Mono'] text-xs uppercase tracking-wider overflow-x-auto scrollbar-none touch-pan-x flex-nowrap">
         <button
           onClick={() => setActiveTab('film')}
-          className={`flex-1 min-w-[70px] py-2 rounded-lg flex items-center justify-center gap-1 transition-all ${
+          className={`shrink-0 sm:flex-1 px-3 py-2 rounded-lg flex items-center justify-center gap-1 transition-all ${
             activeTab === 'film'
               ? 'bg-white text-[#aa3000] font-bold shadow-2xs'
               : 'text-[#5c4037] hover:text-[#aa3000]'
@@ -88,7 +88,7 @@ export const ControlsPanel: React.FC<ControlsPanelProps> = ({
 
         <button
           onClick={() => setActiveTab('adjust')}
-          className={`flex-1 min-w-[70px] py-2 rounded-lg flex items-center justify-center gap-1 transition-all ${
+          className={`shrink-0 sm:flex-1 px-3 py-2 rounded-lg flex items-center justify-center gap-1 transition-all ${
             activeTab === 'adjust'
               ? 'bg-white text-[#aa3000] font-bold shadow-2xs'
               : 'text-[#5c4037] hover:text-[#aa3000]'
@@ -100,7 +100,7 @@ export const ControlsPanel: React.FC<ControlsPanelProps> = ({
 
         <button
           onClick={() => setActiveTab('text')}
-          className={`flex-1 min-w-[70px] py-2 rounded-lg flex items-center justify-center gap-1 transition-all relative ${
+          className={`shrink-0 sm:flex-1 px-3 py-2 rounded-lg flex items-center justify-center gap-1 transition-all relative ${
             activeTab === 'text'
               ? 'bg-white text-[#aa3000] font-bold shadow-2xs'
               : 'text-[#5c4037] hover:text-[#aa3000]'
@@ -115,7 +115,7 @@ export const ControlsPanel: React.FC<ControlsPanelProps> = ({
 
         <button
           onClick={() => setActiveTab('frame')}
-          className={`flex-1 min-w-[70px] py-2 rounded-lg flex items-center justify-center gap-1 transition-all ${
+          className={`shrink-0 sm:flex-1 px-3 py-2 rounded-lg flex items-center justify-center gap-1 transition-all ${
             activeTab === 'frame'
               ? 'bg-white text-[#aa3000] font-bold shadow-2xs'
               : 'text-[#5c4037] hover:text-[#aa3000]'
@@ -127,7 +127,7 @@ export const ControlsPanel: React.FC<ControlsPanelProps> = ({
 
         <button
           onClick={() => setActiveTab('samples')}
-          className={`flex-1 min-w-[70px] py-2 rounded-lg flex items-center justify-center gap-1 transition-all ${
+          className={`shrink-0 sm:flex-1 px-3 py-2 rounded-lg flex items-center justify-center gap-1 transition-all ${
             activeTab === 'samples'
               ? 'bg-white text-[#aa3000] font-bold shadow-2xs'
               : 'text-[#5c4037] hover:text-[#aa3000]'

@@ -54,52 +54,52 @@ export const Header: React.FC<HeaderProps> = ({
   onUploadClick,
 }) => {
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-[#fbf9f4]/85 backdrop-blur-md border-b border-[#e6beb2]/30 shadow-[0_1px_8px_rgba(0,0,0,0.03)]">
-      <div className="h-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-[#fbf9f4]/90 backdrop-blur-md border-b border-[#e6beb2]/30 shadow-[0_1px_8px_rgba(0,0,0,0.03)]">
+      <div className="h-16 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2">
         {/* Brand Logo with Custom Polaroid Icon */}
         <div 
           onClick={() => onTabChange('generator')}
-          className="flex items-center gap-3 cursor-pointer group"
+          className="flex items-center gap-2 sm:gap-3 cursor-pointer group shrink-0"
         >
-          <div className="w-10 h-10 rounded-xl bg-[#ffdbd0]/60 border border-[#e6beb2] text-[#aa3000] flex items-center justify-center shadow-xs group-hover:scale-105 group-hover:shadow-sm transition-all">
-            <PolaroidIcon className="w-6 h-7" />
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#ffdbd0]/60 border border-[#e6beb2] text-[#aa3000] flex items-center justify-center shadow-xs group-hover:scale-105 group-hover:shadow-sm transition-all">
+            <PolaroidIcon className="w-5 h-6 sm:w-6 sm:h-7" />
           </div>
           <div className="flex flex-col">
-            <span className="font-['Manrope'] font-bold text-lg leading-tight text-[#1b1c19] tracking-tight group-hover:text-[#aa3000] transition-colors">
+            <span className="font-['Manrope'] font-bold text-base sm:text-lg leading-tight text-[#1b1c19] tracking-tight group-hover:text-[#aa3000] transition-colors">
               Instant Nostalgia
             </span>
-            <span className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-widest text-[#916f65]">
+            <span className="font-['JetBrains_Mono'] text-[9px] sm:text-[10px] uppercase tracking-widest text-[#916f65] hidden xs:block">
               Analog Polaroid Lab
             </span>
           </div>
         </div>
 
         {/* Navigation Tabs */}
-        <nav className="flex items-center gap-2 sm:gap-4">
+        <nav className="flex items-center gap-1 sm:gap-2">
           <button
             onClick={() => onTabChange('generator')}
-            className={`px-3.5 py-1.5 rounded-md font-['JetBrains_Mono'] text-xs uppercase tracking-wider transition-colors flex items-center gap-1.5 ${
+            className={`px-2.5 sm:px-3.5 py-1.5 rounded-lg font-['JetBrains_Mono'] text-xs uppercase tracking-wider transition-colors flex items-center gap-1 sm:gap-1.5 ${
               currentTab === 'generator'
-                ? 'text-[#aa3000] font-bold bg-[#ffdbd0]/40'
+                ? 'text-[#aa3000] font-bold bg-[#ffdbd0]/50'
                 : 'text-[#5c4037] hover:text-[#aa3000] hover:bg-[#f0eee9]'
             }`}
           >
             <span className="material-symbols-outlined text-[16px]">tune</span>
-            Generator
+            <span className="hidden xs:inline">Studio</span>
           </button>
 
           <button
             onClick={() => onTabChange('gallery')}
-            className={`px-3.5 py-1.5 rounded-md font-['JetBrains_Mono'] text-xs uppercase tracking-wider transition-colors flex items-center gap-1.5 ${
+            className={`px-2.5 sm:px-3.5 py-1.5 rounded-lg font-['JetBrains_Mono'] text-xs uppercase tracking-wider transition-colors flex items-center gap-1 sm:gap-1.5 ${
               currentTab === 'gallery'
-                ? 'text-[#aa3000] font-bold bg-[#ffdbd0]/40'
+                ? 'text-[#aa3000] font-bold bg-[#ffdbd0]/50'
                 : 'text-[#5c4037] hover:text-[#aa3000] hover:bg-[#f0eee9]'
             }`}
           >
             <span className="material-symbols-outlined text-[16px]">photo_library</span>
-            Gallery
+            <span className="hidden xs:inline">Gallery</span>
             {galleryCount > 0 && (
-              <span className="ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-[#aa3000] text-white font-mono">
+              <span className="px-1.5 py-0.5 text-[10px] rounded-full bg-[#aa3000] text-white font-mono leading-none">
                 {galleryCount}
               </span>
             )}
@@ -107,14 +107,15 @@ export const Header: React.FC<HeaderProps> = ({
         </nav>
 
         {/* Upload Action */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center shrink-0">
           <button
             onClick={onUploadClick}
-            className="flex items-center gap-2 px-4 py-2 rounded-md bg-[#f0eee9] hover:bg-[#eae8e3] text-[#1b1c19] font-['JetBrains_Mono'] text-xs uppercase tracking-wider transition-all border border-[#e6beb2]/50 active:scale-95"
+            className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-xl bg-[#f0eee9] hover:bg-[#eae8e3] text-[#1b1c19] font-['JetBrains_Mono'] text-xs uppercase tracking-wider transition-all border border-[#e6beb2]/60 active:scale-95 shadow-2xs"
+            title="Upload photo"
           >
             <span className="material-symbols-outlined text-[18px] text-[#aa3000]">add_a_photo</span>
             <span className="hidden sm:inline">Upload Photo</span>
-            <span className="sm:hidden">Upload</span>
+            <span className="sm:hidden text-[11px] font-bold">Add</span>
           </button>
         </div>
       </div>

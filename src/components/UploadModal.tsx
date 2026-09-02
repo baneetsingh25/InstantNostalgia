@@ -73,7 +73,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-[#fbf9f4] border border-[#e6beb2]/50 rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl flex flex-col gap-6"
+        className="bg-[#fbf9f4] border border-[#e6beb2]/50 rounded-2xl max-w-lg w-[94vw] sm:w-full p-5 sm:p-8 shadow-2xl flex flex-col gap-5 sm:gap-6"
       >
         {/* Hidden permanent multi-file input */}
         <input
@@ -141,7 +141,12 @@ export const UploadModal: React.FC<UploadModalProps> = ({
                 Choose or drop multiple photos
               </p>
               <p className="font-['JetBrains_Mono'] text-xs text-[#916f65] max-w-xs">
-                Hold <kbd className="px-1.5 py-0.5 rounded bg-stone-200 text-stone-800 font-mono text-[10px]">Ctrl</kbd> or <kbd className="px-1.5 py-0.5 rounded bg-stone-200 text-stone-800 font-mono text-[10px]">Shift</kbd> to select multiple photos at once
+                <span className="hidden sm:inline">
+                  Hold <kbd className="px-1.5 py-0.5 rounded bg-stone-200 text-stone-800 font-mono text-[10px]">Ctrl</kbd> or <kbd className="px-1.5 py-0.5 rounded bg-stone-200 text-stone-800 font-mono text-[10px]">Shift</kbd> to select multiple photos
+                </span>
+                <span className="sm:hidden">
+                  Tap to choose photos from your camera roll
+                </span>
               </p>
             </div>
 
