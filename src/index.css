@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #aa3000;
+  --color-primary-container: #d43f00;
+  --color-primary-fixed: #ffdbd0;
+  --color-primary-fixed-dim: #ffb59e;
+  --color-on-primary: #ffffff;
+  --color-on-primary-fixed: #3a0b00;
+  --color-on-primary-fixed-variant: #852400;
+
+  --color-surface: #fbf9f4;
+  --color-surface-bright: #fbf9f4;
+  --color-surface-dim: #dcdad5;
+  --color-surface-container: #f0eee9;
+  --color-surface-container-low: #f6f3ee;
+  --color-surface-container-high: #eae8e3;
+  --color-surface-container-highest: #e4e2dd;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-variant: #e4e2dd;
+  --color-surface-tint: #ae3200;
+
+  --color-on-surface: #1b1c19;
+  --color-on-surface-variant: #5c4037;
+  --color-outline: #916f65;
+  --color-outline-variant: #e6beb2;
+
+  --color-secondary: #5e5e5d;
+  --color-secondary-container: #e0dfde;
+  --color-secondary-fixed: #e3e2e0;
+  --color-secondary-fixed-dim: #c7c6c5;
+  --color-on-secondary: #ffffff;
+
+  --color-tertiary: #5c5c5c;
+  --color-tertiary-container: #757474;
+  --color-tertiary-fixed: #e5e2e1;
+  --color-tertiary-fixed-dim: #c8c6c5;
+  --color-on-tertiary: #ffffff;
+
+  --font-manrope: "Manrope", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-handwriting: "Caveat", cursive;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-manrope);
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* Custom Polaroid Paper Textures & Shadows */
+.polaroid-shadow {
+  box-shadow: 
+    0 1px 3px rgba(0, 0, 0, 0.08),
+    0 10px 25px -5px rgba(0, 0, 0, 0.07),
+    0 25px 45px -12px rgba(92, 64, 55, 0.12);
+}
+
+.polaroid-shadow-hover {
+  box-shadow: 
+    0 2px 5px rgba(0, 0, 0, 0.1),
+    0 15px 35px -5px rgba(0, 0, 0, 0.12),
+    0 35px 60px -15px rgba(92, 64, 55, 0.18);
+}
+
+/* Masking Tape Effect */
+.masking-tape {
+  background-color: rgba(235, 230, 218, 0.85);
+  backdrop-filter: blur(2px);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+  border-left: 2px dashed rgba(200, 190, 175, 0.5);
+  border-right: 2px dashed rgba(200, 190, 175, 0.5);
+}
+
+/* Range input styling */
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 18px;
+  width: 18px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  transition: transform 0.1s ease;
+}
+
+input[type=range]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
