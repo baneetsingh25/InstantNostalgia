@@ -32,19 +32,13 @@ export const App: React.FC = () => {
   const [isBatchDeveloping, setIsBatchDeveloping] = useState(false)
   const [storageInfo, setStorageInfo] = useState<{ usageMB: number; quotaGB: number }>({ usageMB: 0, quotaGB: 0 })
 
-  // Multi-Photo Film Roll Queue
-  const [queue, setQueue] = useState<QueueItem[]>(() =>
-    SAMPLE_PHOTOS.slice(0, 4).map((s) => ({
-      id: s.id,
-      imageSrc: s.url,
-      title: s.title,
-    }))
-  )
+  // Multi-Photo Film Roll Queue (Starts clean and empty)
+  const [queue, setQueue] = useState<QueueItem[]>([])
   const [activeQueueIndex, setActiveQueueIndex] = useState(0)
 
   // Current Working Settings - Pristine by default, fully customizable
   const [settings, setSettings] = useState<PolaroidSettings>({
-    imageSrc: SAMPLE_PHOTOS[0].url,
+    imageSrc: '',
     filmStockId: 'original',
     exposure: 0,
     contrast: 0,
@@ -52,7 +46,7 @@ export const App: React.FC = () => {
     grain: 20,
     vignette: 15,
     lightLeak: 0,
-    title: SAMPLE_PHOTOS[0].title,
+    title: '',
     caption: '',
     showCaption: false,
     dateStr: '',
@@ -71,75 +65,37 @@ export const App: React.FC = () => {
   // Gallery Collection State (Backed by high-capacity IndexedDB)
   const [galleryItems, setGalleryItems] = useState<GalleryItem[]>([])
 
-  // Load Gallery from IndexedDB on mount
-  // Only seeds sample photos on very first app visit; deleted items are never revived!
+  // Load Gallery from IndexedDB on mount - completely sample-free
   useEffect(() => {
-    const isSeeded = localStorage.getItem(SEED_FLAG)
-
     loadGalleryFromDB()
       .then((items) => {
-        if (items.length > 0) {
-          setGalleryItems(items)
-          if (!isSeeded) localStorage.setItem(SEED_FLAG, 'true')
-        } else if (!isSeeded) {
-          // Pre-populate with initial developed samples on FIRST visit only
-          localStorage.setItem(SEED_FLAG, 'true')
-          const initialGallery: GalleryItem[] = [
-            {
-              id: 'init-1',
-              createdAt: Date.now() - 86400000 * 2,
-              title: "Summer '98 Roadtrip",
-              dateStr: '14/07/1998',
-              caption: "Summer '98 Roadtrip",
-              filmStockName: 'Warm Sepia',
-              dataUrl: SAMPLE_PHOTOS[0].url,
-              isFavorite: true,
-              rotation: -2,
-              aspectRatio: 'classic',
-              tapeText: "SUMMER '98",
-            },
-            {
-              id: 'init-2',
-              createdAt: Date.now() - 86400000 * 5,
-              title: 'Morning Brew, Kyoto',
-              dateStr: '12/10/2023',
-              caption: 'Morning Brew, Kyoto',
-              filmStockName: 'Original Film',
-              dataUrl: SAMPLE_PHOTOS[1].url,
-              isFavorite: false,
-              rotation: 2.5,
-              aspectRatio: 'classic',
-              tapeText: 'KYOTO',
-            },
-            {
-              id: 'init-3',
-              createdAt: Date.now() - 86400000 * 12,
-              title: 'Late Night Diner',
-              dateStr: '03/11/1995',
-              caption: 'Diner Nights & Neon',
-              filmStockName: '90s Chrome',
-              dataUrl: SAMPLE_PHOTOS[2].url,
-              isFavorite: true,
-              rotation: -1.5,
-              aspectRatio: 'classic',
-              tapeText: 'DINER',
-            },
-          ]
-          setGalleryItems(initialGallery)
-          saveGalleryToDB(initialGallery)
-        } else {
-          // User intentionally deleted all photos: keep gallery completely empty!
-          setGalleryItems([])
+        // Strip out any legacy sample photos (init-1, init-2, etc.)
+        const userOnlyPrints = items.filter((item) => !item.id.startsWith('init-'))
+        setGalleryItems(userOnlyPrints)
+        if (userOnlyPrints.length !== items.length) {
+          saveGalleryToDB(userOnlyPrints)
         }
       })
       .catch((e) => console.error('Failed to initialize IndexedDB gallery:', e))
 
-    // Restore active session (uploaded photo, film roll queue, and settings)
+    // Restore active session if present (strip out old sample photos)
     loadActiveSession().then((session) => {
-      if (session && session.settings && session.queue && session.queue.length > 0) {
-        setSettings(session.settings)
-        setQueue(session.queue)
-        setActiveQueueIndex(session.activeIndex ?? 0)
+      if (session && session.queue && session.queue.length > 0) {
+        const cleanQueue = session.queue.filter((q) => !q.id.startsWith('sample-'))
+        if (cleanQueue.length > 0) {
+          setQueue(cleanQueue)
+          const validActiveIndex = Math.min(session.activeIndex ?? 0, cleanQueue.length - 1)
+          setActiveQueueIndex(validActiveIndex)
+          if (session.settings && session.settings.imageSrc) {
+            setSettings(session.settings)
+          } else {
+            setSettings((prev) => ({
+              ...prev,
+              imageSrc: cleanQueue[validActiveIndex].imageSrc,
+              title: cleanQueue[validActiveIndex].title,
+            }))
+          }
+        }
       }
     }).catch((e) => console.error('Failed to restore active session:', e))
   }, [])
@@ -465,6 +421,7 @@ export const App: React.FC = () => {
                     })
                   }}
                   isDeveloping={isDeveloping}
+                  onFrameClick={() => setIsUploadModalOpen(true)}
                 />
               </div>
 

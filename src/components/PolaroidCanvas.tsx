@@ -6,6 +6,7 @@ interface PolaroidCanvasProps {
   settings: PolaroidSettings
   onSettingsChange: (newSettings: Partial<PolaroidSettings>) => void
   onDropImages?: (files: File[]) => void
+  onFrameClick?: () => void
   isDeveloping?: boolean
 }
 
@@ -13,6 +14,7 @@ export const PolaroidCanvas: React.FC<PolaroidCanvasProps> = ({
   settings,
   onSettingsChange,
   onDropImages,
+  onFrameClick,
   isDeveloping = false,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
@@ -108,6 +110,11 @@ export const PolaroidCanvas: React.FC<PolaroidCanvasProps> = ({
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
+        onClick={() => {
+          if (!settings.imageSrc && onFrameClick) {
+            onFrameClick()
+          }
+        }}
         style={{
           transform: isHovered
             ? `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale(1.015)`

@@ -287,15 +287,31 @@ export async function renderPolaroidToCanvas(
       console.error('Error rendering image to Polaroid:', err)
     }
   } else {
-    // Placeholder empty state
-    ctx.fillStyle = settings.frameTone === 'noir-black' ? '#2b2a28' : '#ECE8E0'
+    // Tactile empty darkroom paper cutout
+    ctx.fillStyle = settings.frameTone === 'noir-black' ? '#242321' : '#ECE8E0'
     ctx.fillRect(photoX, photoY, photoW, photoH)
 
-    ctx.fillStyle = '#916f65'
-    ctx.font = `600 ${targetW * 0.035}px "Manrope", sans-serif`
+    // Subtle dashed inner guideline
+    ctx.save()
+    ctx.strokeStyle = settings.frameTone === 'noir-black' ? 'rgba(255,255,255,0.15)' : 'rgba(92, 64, 55, 0.2)'
+    ctx.lineWidth = targetW * 0.002
+    ctx.setLineDash([targetW * 0.01, targetW * 0.01])
+    ctx.strokeRect(photoX + photoW * 0.06, photoY + photoH * 0.06, photoW * 0.88, photoH * 0.88)
+    ctx.restore()
+
+    // Title & instruction
+    ctx.save()
+    ctx.fillStyle = settings.frameTone === 'noir-black' ? '#a8a39d' : '#7d5c52'
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
-    ctx.fillText('Drop Photo Here', photoX + photoW / 2, photoY + photoH / 2)
+
+    ctx.font = `700 ${targetW * 0.038}px "Manrope", sans-serif`
+    ctx.fillText('Tap or Drop Photo Here', photoX + photoW / 2, photoY + photoH * 0.47)
+
+    ctx.font = `500 ${targetW * 0.022}px "JetBrains Mono", monospace`
+    ctx.fillStyle = settings.frameTone === 'noir-black' ? '#6e6964' : '#a8938c'
+    ctx.fillText('JPEG • PNG • WEBP', photoX + photoW / 2, photoY + photoH * 0.54)
+    ctx.restore()
   }
 
   // 8. Bottom Chin Typography & Stamping
