@@ -45,7 +45,7 @@ npm install
 npm run dev
 ```
 
-The application will be available at `http://localhost:5173/](https://instant-nostalgia.vercel.app`.
+The application will be available at `https://instant-nostalgia.vercel.app`.
 
 ### Production Build
 
